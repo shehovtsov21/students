@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Студенты</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        li { padding: 8px; cursor: pointer; }
+        li:hover, li:focus { background-color: #e1edfa; }
+        #details { border: 1px solid #aaa; padding: 12px; line-height: 1.6; white-space: pre-line; }
+    </style>
+</head>
+<body>
+    <h1>Студенты</h1>
+    <main>
+        <ul id="students"></ul>
+        <div id="details">Наведи курсор на имя студента.</div>
+    </main>
+
+    <script>
+        class Student {
+            constructor(firstName, lastName, middleName, age, university, grades) {
+                this.firstName = firstName;
+                this.lastName = lastName;
+                this.middleName = middleName;
+                this.age = age;
+                this.university = university;
+                this.grades = grades;
+            }
+
+            get fullName() {
+                return [this.lastName, this.firstName, this.middleName].join(" ");
+            }
+        }
+
+        const technicalUniversity = {
+            name: "Технический университет",
+            rector: "Иван Петров",
+            faculties: ["Информатика", "Энергетика"]
+        };
+        const humanitiesUniversity = {
+            name: "Гуманитарный университет",
+            rector: "Елена Соколова",
+            faculties: ["История", "Филология"]
+        };
+
+        const students = [
+            new Student("Владислав", "Коваленко", "Андреевич", 19, technicalUniversity, [90, 85, 94]),
+            new Student("Анна", "Бондаренко", "Олеговна", 20, humanitiesUniversity, [88, 95, 91]),
+            new Student("Денис", "Мельник", "Игоревич", 18, technicalUniversity, [78, 84, 89])
+        ];
+
+        const list = document.querySelector("#students");
+        const details = document.querySelector("#details");
+
+        for (const student of students) {
+            const item = document.createElement("li");
+            item.textContent = student.fullName + ", " + student.age + " лет";
+            item.tabIndex = 0;
+            list.append(item);
+
+            function showDetails() {
+                details.textContent = [
+                    "ФИО: " + student.fullName,
+                    "Возраст: " + student.age,
+                    "Университет: " + student.university.name,
+                    "Ректор: " + student.university.rector,
+                    "Факультеты: " + student.university.faculties.join(", "),
+                    "Оценки: " + student.grades.join(", ")
+                ].join("\n");
+            }
+
+            item.addEventListener("mouseenter", showDetails);
+            item.addEventListener("focus", showDetails);
+        }
+    </script>
+</body>
+</html>
